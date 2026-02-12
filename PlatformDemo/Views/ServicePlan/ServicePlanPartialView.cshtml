@@ -1,0 +1,33 @@
+﻿<div class="d-flex flex-wrap table-responsive small">
+
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th scope="col">Service Plan ID</th>
+                <th scope="col">Description</th>
+                <th scope="col">Date of Purchase</th>
+                <th scope="col">Number of Timesheets</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var servicePlan in Model)
+            {
+                <tr>
+                    <td>@servicePlan.ServicePlanId</td>
+                    <td>@servicePlan.ServicePlanDescription</td>
+                    <td>@servicePlan.PurchaseDate.ToString("MMMM dd, yyyy hh:mm tt")</td>
+                    <td>@servicePlan.NumberOfTimesheets().ToString()</td>
+                    <td><a href="#" type="button" data-toggle="modal" data-target="#exampleModalCenter" data-headerName="@servicePlan.ServicePlanDescription" data-headerid="@servicePlan.ServicePlanId">Timesheets</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+
+    
+
+</script>

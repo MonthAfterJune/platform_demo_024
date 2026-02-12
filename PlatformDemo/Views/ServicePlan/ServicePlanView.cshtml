@@ -1,0 +1,79 @@
+﻿@using ClassLibrary.Models;
+@model IEnumerable<ServicePlan>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+<h2>Service Plans</h2>
+<div class="d-flex flex-wrap justify-content-end gap-4">
+    <input class="mr-sm-2" type="search" placeholder="Search" aria-label="Search" id="searchInput">
+    <button class="btn btn-outline-success my-2 my-sm-0" type="submit" id="searchButton">Search</button>
+</div>
+
+<!-- table of service plans -->
+<div id="tableContainer">
+            <partial name="ServicePlanPartialView" model="@Model" />
+</div>
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- this where to insert the modal -->
+            <div class="modal-body">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    // for showing the timesheet details modal
+    $('#exampleModalCenter').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget)
+        var recipient = button.data('headerName')
+        var serviceplanId = button.data('headerid')
+        var modal = $(this)
+        debugger;
+        $.get(`/Timesheet/TimesheetModalPartialView?serviceplanId=${serviceplanId}`, function (temphtml) {
+            modal.find('.modal-title').text(`Timesheets for ${recipient}`)
+            modal.find('.modal-body input').val(recipient)
+            modal.find('.modal-body').html(temphtml);
+        });
+    })
+
+    function searchFunc() 
+    {
+        var keyword = $('#searchInput').val();
+        $.get(`/ServicePlan/FilterServicePlan?filter=${keyword}`, function (html) {
+            $('#tableContainer').html(html);
+        });
+    }
+
+    // when pre
+    $('#searchButton').on('click', function () {
+        searchFunc();
+    });
+
+    $('#searchInput').on('keypress', function (e) {
+        if (e.which === 13) {
+            searchFunc();
+        }
+    });
+</script>
+
+
+

@@ -1,0 +1,27 @@
+﻿@using ClassLibrary.Models;
+@model IEnumerable<Timesheet>
+
+<div class="table-responsive small">
+    <table class="table table-striped table-sm">
+        <thead>
+            <tr>
+                <th scope="col">Timesheet ID</th>
+                <th scope="col">Description</th>
+                <th scope="col">Start Date</th>
+                <th scope="col">End Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var timesheet in Model)
+            {
+                <tr>
+                    <td>@timesheet.TimesheetId</td>
+                    <td>@timesheet.Description</td>
+                    <td>@timesheet.StartDatetime.ToString("MMMM dd, yyyy hh:mm tt")</td>
+                    <td>@timesheet.EndDateime.ToString("MMMM dd, yyyy hh:mm tt")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
